@@ -18,7 +18,7 @@ const User = sequelize.define('User', {
   email: {
     type: DataTypes.STRING,
     allowNull: false,
-    unique: true, // Aynı maille 2 kere kayıt olunmasın
+    unique: true,
   },
   password: {
     type: DataTypes.STRING,

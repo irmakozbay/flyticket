@@ -9,7 +9,6 @@ const City = require('../models/City');
 const { verifyToken } = require('../middleware/auth');
 require('dotenv').config();
 
-// POST /admin/login - Admin login
 router.post('/login', async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -36,7 +35,6 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// GET /admin/tickets - Get all ticket bookings (Admin only)
 router.get('/tickets', verifyToken, async (req, res) => {
   try {
     const tickets = await Ticket.findAll({

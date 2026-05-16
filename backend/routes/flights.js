@@ -5,7 +5,6 @@ const Flight = require('../models/Flight');
 const City = require('../models/City');
 const { verifyToken } = require('../middleware/auth');
 
-// 1. GET /flights - ARAMA VE LİSTELEME (Kusursuz Filtreleme)
 router.get('/', async (req, res) => {
   try {
     const { from_city, to_city, date } = req.query;
@@ -41,7 +40,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// 2. GET /flights/:id - TEK BİR UÇUŞ DETAYINI GETİR (Hata aldığın yer burasıydı, geri eklendi!)
 router.get('/:id', async (req, res) => {
   try {
     const flight = await Flight.findByPk(req.params.id, {
@@ -58,7 +56,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// 3. POST /flights - YENİ UÇUŞ EKLE (Saat çakışma kontrollü)
 router.post('/', verifyToken, async (req, res) => {
   try {
     const { from_city, to_city, departure_time, arrival_time, price, seats_total } = req.body;
@@ -113,7 +110,6 @@ router.post('/', verifyToken, async (req, res) => {
   }
 });
 
-// 4. PUT /flights/:id - UÇUŞ GÜNCELLE
 router.put('/:id', verifyToken, async (req, res) => {
   try {
     const flight = await Flight.findByPk(req.params.id);
@@ -126,7 +122,6 @@ router.put('/:id', verifyToken, async (req, res) => {
   }
 });
 
-// 5. DELETE /flights/:id - UÇUŞ SİL
 router.delete('/:id', verifyToken, async (req, res) => {
   try {
     const flight = await Flight.findByPk(req.params.id);

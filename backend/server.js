@@ -7,7 +7,7 @@ const City = require('./models/City');
 const Flight = require('./models/Flight');
 const Ticket = require('./models/Ticket');
 const Admin = require('./models/Admin');
-const User = require('./models/User'); // 1. YENİ: User modelini ekledik
+const User = require('./models/User'); 
 
 // Associations
 Flight.belongsTo(City, { foreignKey: 'from_city', as: 'fromCity' });
@@ -19,7 +19,7 @@ const flightRoutes = require('./routes/flights');
 const ticketRoutes = require('./routes/tickets');
 const adminRoutes = require('./routes/admin');
 const cityRoutes = require('./routes/cities');
-const authRoutes = require('./routes/auth'); // 2. YENİ: Auth rotasını çağırdık
+const authRoutes = require('./routes/auth'); 
 
 const app = express();
 app.use(cors());
@@ -29,7 +29,7 @@ app.use('/flights', flightRoutes);
 app.use('/tickets', ticketRoutes);
 app.use('/admin', adminRoutes);
 app.use('/cities', cityRoutes);
-app.use('/api/auth', authRoutes); // 3. YENİ: API yolunu tanımladık
+app.use('/api/auth', authRoutes); 
 
 const PORT = process.env.PORT || 5000;
 
